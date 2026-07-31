@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crypto Event Analyzer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Crypto Event Analyzer</h1>
+      <p class="subtitle">Main event · Direction · Sentiment · Live price</p>
+    </header>
+
+    <div class="search-box">
+      <input 
+        type="text" 
+        id="cryptoInput" 
+        placeholder="Search any crypto (BTC, ETH, SOL...)" 
+        autocomplete="off"
+        list="cryptoList"
+      />
+      <datalist id="cryptoList"></datalist>
+      <button id="analyzeBtn">Analyze</button>
+    </div>
+
+    <div id="loading" class="loading hidden">Fetching live data…</div>
+
+    <div id="result" class="result hidden">
+      <div class="price-row">
+        <span id="r-price" class="price">—</span>
+        <span id="r-change" class="change"></span>
+      </div>
+      <div class="line"><span class="label">Crypto:</span> <span id="r-crypto"></span></div>
+      <div class="line"><span class="label">Direction:</span> <span id="r-direction" class="direction"></span></div>
+      <div class="line"><span class="label">Main Event:</span> <span id="r-event"></span></div>
+      <div class="line"><span class="label">Sentiment Impact:</span> <span id="r-sentiment"></span></div>
+    </div>
+
+    <div id="empty" class="empty">
+      Select or type a cryptocurrency to see the single key event driving it.
+    </div>
+
+    <footer>
+      <p>Live prices via CoinGecko · Event analysis based on major global catalysts · Not financial advice</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
